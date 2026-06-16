@@ -20,24 +20,32 @@ h1{text-align:center;color:#fff;font-size:1.2em;padding:6px 0;letter-spacing:1px
 .opponent-area{display:flex;justify-content:center;align-items:center;gap:6px;padding:4px 0}
 .opp-label{color:#fff;font-size:.75em;text-align:center;margin-bottom:2px}
 .opp-wrapper{text-align:center}
-.opp-cards{display:flex;justify-content:center;flex-wrap:wrap;gap:2px}
-.card-back{width:28px;height:42px;background:linear-gradient(135deg,#1a3a8f,#2a5acf);border:1px solid #fff;border-radius:4px;display:inline-block}
+.opp-cards{display:flex;justify-content:center;flex-wrap:nowrap;position:relative}
+.opp-cards .card-back{margin-right:-32px;}
+.opp-cards .card-back:last-child{margin-right:0}
+#opp1-cards{transform:rotate(-90deg);transform-origin:center center;}
+#opp3-cards{transform:rotate(90deg);transform-origin:center center;}
+.card-back{width:54px;height:78px;background:linear-gradient(135deg,#1a3a8f,#2a5acf);border:1px solid #fff;border-radius:6px;display:inline-block}
 .opp-score{color:#ffd700;font-size:.75em}
 .opp-passed{color:#ff9999;font-size:.7em}
 
 /* PLAYER HAND */
 #player-area{margin-top:8px}
 #player-label{text-align:center;color:#ffd700;font-size:.85em;margin-bottom:4px}
-#hand{display:flex;flex-wrap:wrap;justify-content:center;gap:3px;min-height:80px;padding:6px}
-.card{width:46px;height:68px;border-radius:5px;border:1.5px solid #999;background:#fff;cursor:pointer;display:flex;flex-direction:column;justify-content:space-between;padding:3px;font-size:.75em;font-weight:bold;transition:transform .15s;position:relative}
-.card:hover{transform:translateY(-4px)}
-.card.selected{transform:translateY(-12px);border-color:#ffd700;border-width:2.5px;box-shadow:0 0 8px #ffd700}
+#hand{display:flex;flex-wrap:nowrap;justify-content:center;align-items:flex-end;min-height:165px;padding:12px;position:relative}
+#hand .card{margin-right:-52px;position:relative}
+#hand .card:last-child{margin-right:0}
+#hand .card:hover{z-index:10}
+#hand .card.selected{z-index:11}
+.card{width:96px;height:144px;border-radius:10px;border:1.5px solid #999;background:#fff;cursor:pointer;display:flex;flex-direction:column;justify-content:space-between;padding:7px;font-size:1.5em;font-weight:bold;transition:transform .15s;position:relative}
+.card:hover{transform:translateY(-7px)}
+.card.selected{transform:translateY(-24px);border-color:#ffd700;border-width:3px;box-shadow:0 0 14px #ffd700}
 .card.hearts,.card.diamonds{color:#cc0000}
 .card.spades,.card.clubs{color:#111}
-.card .top{text-align:left;line-height:1}
-.card .bot{text-align:right;transform:rotate(180deg);line-height:1}
-.card .suit-center{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-size:1.3em;opacity:.3}
-.card-table{width:40px;height:58px;border-radius:4px;border:1.5px solid #999;background:#fff;display:flex;flex-direction:column;justify-content:space-between;padding:3px;font-size:.65em;font-weight:bold}
+.card .top{text-align:left;line-height:1.2;font-size:1.05em}
+.card .bot{text-align:right;transform:rotate(180deg);line-height:1.2;font-size:1.05em}
+.card .suit-center{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-size:2.5em;opacity:.2}
+.card-table{width:72px;height:102px;border-radius:7px;border:1.5px solid #999;background:#fff;display:flex;flex-direction:column;justify-content:space-between;padding:6px;font-size:1.2em;font-weight:bold}
 .card-table.hearts,.card-table.diamonds{color:#cc0000}
 .card-table.spades,.card-table.clubs{color:#111}
 
@@ -504,7 +512,7 @@ function suitClass(s){return s==='h'||s==='d'?s+' hearts':'spades';}
 function cardHTML(c,idx,isSelected){
   let cl='card '+(c.s==='h'||c.s==='d'?'hearts':'spades')+(isSelected?' selected':'');
   let sym=SUIT_SYM[c.s];
-  return `<div class="${cl}" onclick="toggleCard(${idx})" title="${cardStr(c)}">
+  return `<div class="${cl}" onclick="toggleCard(${idx})" title="${cardStr(c)}" style="z-index:${isSelected?100+idx:idx}">
     <div class="top">${c.r}<br>${sym}</div>
     <div class="suit-center">${sym}</div>
     <div class="bot">${c.r}<br>${sym}</div>
